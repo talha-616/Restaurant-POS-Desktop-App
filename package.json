@@ -1,0 +1,54 @@
+{
+  "name": "al-fursan-cafe-pos",
+  "version": "1.0.0",
+  "description": "Offline desktop POS system for Al Fursan Cafe",
+  "main": "app/main.js",
+  "author": "Al Fursan Cafe",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.alfursan.pos",
+    "productName": "Al Fursan Cafe POS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "app/main.js"
+    },
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "AlFursanCafePOS-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "node-thermal-printer": "^4.5.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^12.1.1"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12",
+    "@electron/rebuild": "^3.7.1"
+  }
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abyat Halban Cafe POS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section id="loginView" class="login-screen">
+      <div class="login-layout">
+        <div class="login-brand-panel">
+          <img class="login-logo" src="assets/logo-fursan.png" alt="Abyat Halban Cafe logo" />
+          <h2>Abyat Halban Cafe</h2>
+          <p>Restaurant Point of Sale</p>
+          <ul class="login-points">
+            <li>Fast order handling</li>
+            <li>Bilingual operation</li>
+            <li>Offline billing and history</li>
+          </ul>
+        </div>
+
+        <div class="login-form-panel">
+          <h3>Sign In</h3>
+          <p class="login-subtitle">Please login to access the POS dashboard.</p>
+
+          <form id="loginForm" class="login-form" novalidate>
+            <label for="usernameInput">Username</label>
+            <input id="usernameInput" type="text" autocomplete="username" required />
+
+            <label for="passwordInput">Password</label>
+            <input id="passwordInput" type="password" autocomplete="current-password" required />
+
+            <p id="loginError" class="login-error" aria-live="polite"></p>
+            <div class="login-actions" style="display: flex; gap: 10px; margin-top: 15px;">
+              <button id="loginBtn" type="submit" class="btn btn-primary" style="flex: 1;">Login</button>
+              <button id="backupBtn" type="button" class="btn btn-secondary" style="flex: 1;">Backup Data</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div id="appShell" class="app-shell app-hidden">
+      <header class="topbar">
+        <div class="brand-block">
+          <img class="brand-logo" src="assets/logo-fursan.png" alt="Abyat Halban Cafe logo" />
+          <div>
+            <h1>Abyat Halban Cafe</h1>
+            <p id="subtitleText" class="subtitle">Lightweight Restaurant POS for Oman</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-wrap">
+            <label id="searchLabel" for="searchInput">Search</label>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search menu items (Ctrl+F)"
+              autocomplete="off"
+            />
+          </div>
+          <button id="switchViewBtn" class="btn btn-secondary">History (Ctrl+H)</button>
+          <button id="languageToggleBtn" class="btn btn-secondary">AR</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="posView" class="view active">
+          <aside class="panel categories-panel">
+            <h2 id="categoriesTitle">Categories</h2>
+            <div id="categoriesContainer" class="categories-list"></div>
+          </aside>
+
+          <section class="panel items-panel">
+            <h2 id="menuItemsTitle">Menu Items</h2>
+            <div id="itemsContainer" class="items-grid"></div>
+          </section>
+
+          <aside class="panel cart-panel">
+            <h2 id="currentOrderTitle">Current Order</h2>
+            <div class="cart-kpis">
+              <div class="kpi-card">
+                <p id="itemsCountLabel">Items</p>
+                <strong id="cartItemsCount">0</strong>
+              </div>
+              <div class="kpi-card">
+                <p id="qtyCountLabel">Qty</p>
+                <strong id="cartQtyCount">0</strong>
+              </div>
+            </div>
+            <div id="cartContainer" class="cart-list"></div>
+
+            <div class="cart-summary">
+              <div class="summary-row">
+                <span id="subtotalLabel">Subtotal</span>
+                <strong id="subtotalValue">OMR 0.000</strong>
+              </div>
+              <div class="summary-row total-row">
+                <span id="totalLabel">Total</span>
+                <strong id="totalValue">OMR 0.000</strong>
+              </div>
+            </div>
+
+            <label class="payment-method-toggle" for="cardPaymentCheck">
+              <input id="cardPaymentCheck" type="checkbox" />
+              <span id="cardPaymentLabel">Card Payment</span>
+            </label>
+
+            <div class="cart-actions">
+              <button id="clearCartBtn" class="btn btn-secondary">Clear Cart</button>
+              <button id="generateBillBtn" class="btn btn-primary">Generate Bill (F9)</button>
+            </div>
+          </aside>
+        </section>
+
+        <section id="historyView" class="view">
+          <div class="panel history-panel">
+            <div class="history-header">
+              <h2 id="orderHistoryTitle">Order History</h2>
+              <div class="history-filters">
+                <label>
+                  <span id="fromDateLabel">From</span>
+                  <input id="fromDate" type="date" />
+                </label>
+                <label>
+                  <span id="toDateLabel">To</span>
+                  <input id="toDate" type="date" />
+                </label>
+                <button id="applyFilterBtn" class="btn btn-secondary">Apply</button>
+                <button id="dailyReportBtn" class="btn btn-secondary">Daily Summary Report</button>
+              </div>
+            </div>
+
+            <div class="history-content">
+              <div class="orders-list-wrap">
+                <h3 id="previousOrdersTitle">Previous Orders</h3>
+                <div id="ordersList" class="orders-list"></div>
+              </div>
+              <div class="daily-sales-wrap">
+                <h3 id="dailySalesTitle">Daily Sales (Last 7 Days)</h3>
+                <div id="dailySalesList" class="daily-sales-list"></div>
+              </div>
+            </div>
+
+            <section class="daily-report-panel">
+              <div class="daily-report-panel-header">
+                <h3 id="dailyReportTitle">Daily Summary Report</h3>
+                <div class="daily-report-actions">
+                  <label>
+                    <span id="reportDateLabel">Report Date</span>
+                    <input id="reportDate" type="date" />
+                  </label>
+                  <button id="refreshReportBtn" class="btn btn-secondary">Refresh Report</button>
+                  <button id="printReportBtn" class="btn btn-primary">Print Report</button>
+                </div>
+              </div>
+
+              <article id="reportPreview" class="report-preview">
+                <div class="report-empty">No report generated yet.</div>
+              </article>
+            </section>
+
+            <div class="history-stats">
+              <div class="stat-card">
+                <p id="ordersStatLabel">Total Orders</p>
+                <strong id="orderCountStat">0</strong>
+              </div>
+              <div class="stat-card">
+                <p id="invoicesStatLabel">Invoices</p>
+                <strong id="invoiceCountStat">0</strong>
+              </div>
+              <div class="stat-card">
+                <p id="historySalesLabel">History Sales</p>
+                <strong id="totalSalesStat">OMR 0.000</strong>
+              </div>
+            </div>
+
+            <div class="history-secondary-insights">
+              <div class="stat-card stat-card-secondary">
+                <p id="topItemsLabel">Top Items</p>
+                <strong id="topItemsStat">-</strong>
+              </div>
+              <div class="stat-card stat-card-secondary">
+                <p id="peakHourLabel">Peak Hour</p>
+                <strong id="peakHourStat">-</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
